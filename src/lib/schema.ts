@@ -1,5 +1,5 @@
 // Copied from avagolf.com's sites/news/src/lib/schema.ts. Changed: SITE, the
-// WebSite name, the logo (a file this site serves), and the node builders:
+// WebSite name, and the node builders:
 // news's article and collection nodes are gone, and brandGuide() describes the
 // guidelines themselves, with the brand pack as their download.
 //
@@ -35,9 +35,15 @@ export function organization(): Node {
 		name: "AVA Golf, Inc.",
 		alternateName: "AVA Golf",
 		url: "https://avagolf.com/",
+		// The same logo every other AVA site gives this @id. Nodes that share an
+		// @id are merged, so a different logo here is a second, conflicting
+		// answer to "what is AVA Golf's logo"; Google also wants a raster logo
+		// it can index, at least 112 px square.
 		logo: {
 			"@type": "ImageObject",
-			url: `${SITE}/avagolf-sxs-color.svg`,
+			url: "https://avagolf.com/apple-touch-icon.png",
+			width: 180,
+			height: 180,
 		},
 		slogan: "Get Better. Faster.",
 		description:
