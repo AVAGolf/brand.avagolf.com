@@ -7,11 +7,8 @@
 //
 //   { version, tag, published (ISO 8601), bytes, sha256, commit, url, filename }
 //
-// The homepage, the JSON-LD and llms.txt all read it through brandPack(),
-// which fetches it once per build (the weekly deploy, or any push). The
-// homepage also re-reads it in the browser (src/pages/index.astro), so a pack
-// published between builds shows its own number straight away with no
-// cross-repo token.
+// The JSON-LD and llms.txt read it through brandPack(), which fetches it once
+// per build (the weekly deploy, or any push). The homepage shows no version.
 //
 // Until that workflow has run once the manifest 404s. The build then falls back
 // to the number the site showed before versioning (1.0.0) and prints a warning,
@@ -116,14 +113,6 @@ export function formatBytes(bytes: number): string {
 	// 999.6 KB rounds up to 1000; say 1 MB instead.
 	if (rounded >= 1000 && unit < units.length - 1) return `1 ${units[unit + 1]}`;
 	return `${rounded} ${units[unit]}`;
-}
-
-/** The line under the download button: "V1.0.3 · Updated 27 Sep 2026 · 377 MB". */
-export function packSummary(pack: BrandPack): string {
-	const parts = [`V${pack.version}`];
-	if (pack.published) parts.push(`Updated ${formatDate(pack.published)}`);
-	if (pack.bytes) parts.push(formatBytes(pack.bytes));
-	return parts.join(" · ");
 }
 
 export interface LoadOptions {

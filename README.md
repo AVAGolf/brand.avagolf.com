@@ -136,14 +136,12 @@ That workflow also publishes `/files/brand-pack.json` with each new version:
   "filename": "AVA_Golf_Brand_Pack_v1.0.3.zip" }
 ```
 
-`src/lib/brandPack.ts` reads it once per build. The homepage shows
-"V1.0.3 · Updated 27 Sep 2026 · 377 MB" under the button and saves the file as
-`filename`; the JSON-LD and `/llms.txt` carry the same version. After
-publishing, the Brand-Assets workflow runs this repo's `deploy.yml`, so the new
-number is live within minutes.
+`src/lib/brandPack.ts` reads it once per build for the JSON-LD and
+`/llms.txt`. The homepage shows no version, and the file downloads as
+`AVA_Golf_Brand_Pack.zip`.
 
 - Until that workflow has published a manifest, the URL returns 404. The build
-  then shows 1.0.0 and prints a warning.
+  then uses 1.0.0 and prints a warning.
 - A manifest that exists but is malformed fails the build.
 
 ## Project structure

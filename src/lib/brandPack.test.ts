@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { FALLBACK, formatBytes, formatDate, loadBrandPack, packSummary, parseManifest } from "./brandPack";
+import { FALLBACK, formatBytes, formatDate, loadBrandPack, parseManifest } from "./brandPack";
 
 // The shape AVAGolf/AVA-Golf-Brand-Assets' workflow writes (its jq call).
 const manifest = {
@@ -19,7 +19,6 @@ describe("brand pack manifest", () => {
 	it("reads the manifest the brand-pack workflow publishes", () => {
 		const pack = parseManifest(manifest);
 		expect(pack).toMatchObject({ version: "1.0.3", filename: "AVA_Golf_Brand_Pack_v1.0.3.zip", source: "manifest" });
-		expect(packSummary(pack)).toBe("V1.0.3 · Updated 27 Sep 2026 · 377 MB");
 	});
 
 	it("refuses a malformed manifest, naming what is wrong", () => {
@@ -45,7 +44,6 @@ describe("brand pack manifest", () => {
 		const warn = vi.fn();
 		const pack = await loadBrandPack({ fetch: respond(404, "Not Found"), warn });
 		expect(pack).toBe(FALLBACK);
-		expect(packSummary(pack)).toBe("V1.0.0");
 		expect(warn).toHaveBeenCalledOnce();
 	});
 
