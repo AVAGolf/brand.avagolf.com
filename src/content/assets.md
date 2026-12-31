@@ -2,7 +2,7 @@
 # Brand elements rendered on /assets/, in the order they appear here.
 #
 # image:   shared basename in public/brand/assets/
-# preview: extension shown on the page (<image>.<preview> must exist)
+#          (the page shows <image>-preview-small.webp and -preview-large.webp)
 # formats: extensions offered as downloads (<image>.<ext> must exist for each)
 # body:    one entry per paragraph.
 items:
@@ -10,7 +10,6 @@ items:
     alt: AVA Golf background imagery — sculptural black form holding a golf ball
     image: background-imagery
     caption: Sculptural form / Full-bleed
-    preview: jpg
     formats: [jpg]
     body:
       - >-

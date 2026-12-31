@@ -7,12 +7,16 @@ type Item = CollectionEntry<"assets">["data"]["items"][number];
 interface Props {
   item: Item;
   divider?: boolean;
+  /** The first asset sits near the top of the page, so it loads right away. */
+  eager?: boolean;
 }
 
-const { item, divider = false } = Astro.props;
-const { title, alt, image, caption, preview, formats, body } = item;
-const src = `/brand/assets/${image}.${preview}`;
-const { width, height } = await rasterSize(src);
+const { item, divider = false, eager = false } = Astro.props;
+const { title, alt, image, caption, formats, body } = item;
+// The page shows light WebP copies; the downloads stay full size.
+const small = `/brand/assets/${image}-preview-small.webp`;
+const src = `/brand/assets/${image}-preview-large.webp`;
+const [{ width: smallWidth }, { width, height }] = await Promise.all([rasterSize(small), rasterSize(src)]);
 ---
 
 <section class:list={[divider && "render-when-near border-t border-green-500/30 pt-12"]}>
@@ -49,11 +53,14 @@ const { width, height } = await rasterSize(src);
     </div>
     <img
       src={src}
+      srcset={`${small} ${smallWidth}w, ${src} ${width}w`}
+      sizes="(min-width: 80rem) 740px, (min-width: 56.3125rem) 50vw, calc(100vw - 48px)"
       alt={alt}
       width={width}
       height={height}
       class="aspect-video w-full rounded-lg object-cover"
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : undefined}
       decoding="async"
     />
   </div>

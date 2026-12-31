@@ -19,6 +19,6 @@ const items = assets.data.items;
         class="text-dark-green-900 underline underline-offset-4 hover:decoration-2">Logo Marks</a
       >.
     </p>
-    {items.map((item, i) => <Asset item={item} divider={i > 0} />)}
+    {items.map((item, i) => <Asset item={item} divider={i > 0} eager={i === 0} />)}
   </div>
 </BrandLayout>
