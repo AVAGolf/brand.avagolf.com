@@ -20,6 +20,9 @@ interface Props {
 const { slug, eyebrow, title, subtitle, variant, noindex } = Astro.props;
 const { current } = getAdjacent(slug);
 const pageTitle = current ? `${current.title} — AVA Golf Brand Guide` : title;
+// Search results only: most pages show no subtitle, so use the line from sections.ts.
+const pageDescription =
+  subtitle ?? (current ? `AVA Golf brand guidelines: ${current.description}.` : undefined);
 const hero = await heroImage();
 // Brand Guidelines › Colors, for every page but the first.
 const schema = current?.slug
@@ -29,7 +32,7 @@ const schema = current?.slug
 
 <Layout
   title={pageTitle}
-  description={subtitle}
+  description={pageDescription}
   activeSlug={slug}
   preloadImage={hero}
   schema={schema}

@@ -4,16 +4,28 @@ import BrandLayout from "../layouts/BrandLayout.astro";
 const whatHowWhy = [
   {
     title: "What we do",
-    body: "AVA Golf delivers precision performance intelligence for golfers, translating complex performance data into clear, prioritized actions that drive measurable improvement.",
+    body: "AVA Golf helps golfers improve every part of their game, from driving to putting. It brings their rounds, practice sessions and swings together, and shows them what to work on next.",
   },
   {
     title: "How we do it",
-    body: "AVA Golf connects the golfer's existing tools — launch monitors, simulators, and on-course performance — to analyze patterns and identify the true causes of performance issues. These insights are translated into personalized video-led progressions that evolve with the golfer's development.",
+    body: "AVA Golf connects to the simulators, launch monitors and on-course trackers a golfer already uses. It ranks each issue by the strokes it costs, then prescribes video lessons from Top 100 instructors to fix it. The golfer's own coach can add notes along the way.",
   },
   {
     title: "Why we do it",
-    body: "Disciplined golfers deserve a system that matches their commitment. Today's improvement tools produce vast amounts of data but rarely work together. AVA Golf brings structure to this fragmented ecosystem, eliminating guesswork and unlocking a clear path to mastery.",
+    body: "Golfers put real time and money into getting better, and most of them still have to guess what to practice. AVA Golf gives that work a direction, and shows whether it is paying off.",
   },
+];
+
+const facts = [
+  { label: "Name", value: "AVA Golf" },
+  { label: "What it is", value: "A golf improvement app and golf intelligence system" },
+  { label: "Where it runs", value: "iPhone and iPad app, and a web app that opens in any browser" },
+  { label: "What it brings together", value: "On-course rounds, range and simulator sessions, launch monitor shots and swing video" },
+  { label: "Price", value: "$25 a month or $150 a year, after a 14-day free trial. Free for coaches." },
+  { label: "Founder and CEO", value: "JR Charles" },
+  { label: "Parent company", value: "ParOne, Inc." },
+  { label: "Press contact", value: "pr@avagolf.com", href: "mailto:pr@avagolf.com" },
+  { label: "App Store", value: "AVA Golf on the App Store", href: "https://apps.apple.com/us/app/ava-golf/id6809781943" },
 ];
 ---
 
@@ -35,11 +47,6 @@ const whatHowWhy = [
           Get Better.<br />Faster.
         </p>
       </div>
-      <p class="text-body-strong text-dark-green-900 mt-6">When to use</p>
-      <p class="text-body-mono text-dark-green-700 mt-1">
-        For marketing purposes at first contact with the brand. To create
-        curiosity and excite our audience.
-      </p>
     </section>
 
     <!-- DESCRIPTIONS -->
@@ -51,67 +58,76 @@ const whatHowWhy = [
             class="text-dark-green-900"
             style="font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: 400;"
           >
-            AVA Golf is a golf intelligence system that unifies your performance data — from
-simulators, launch monitors, and on-course tracking — and turns it into personalized,
-video-led coaching from Top 100 instructors.
-          </p>
-          <p class="text-body-strong text-dark-green-900 mt-6">When to use</p>
-          <p class="text-body-mono text-dark-green-700 mt-1">
-            First contact when we want to keep things light and top level.
+            AVA Golf is the improvement app for a golfer's whole game. It brings
+            rounds, practice sessions and swings into one place, shows golfers
+            what to work on next, and prescribes video lessons from Top 100
+            instructors.
           </p>
         </div>
         <div>
           <h2 class="text-h2 text-dark-green-900 mb-4">Full Description</h2>
           <div class="text-body text-dark-green-700 space-y-4">
             <p>
-              Modern golfers generate vast amounts of performance data — from
-              launch monitors and simulators to on-course tracking and coaching
-              sessions. Yet these tools rarely work together, leaving players to
-              interpret fragmented insights and guess at what matters most.
+              Golfers can measure almost everything now. A launch monitor has
+              their practice, a tracker has their rounds, and their swing videos
+              sit in a camera roll. Few of those tools talk to each other, so
+              the golfer is left to work out what to practice.
             </p>
             <p>
-              AVA Golf connects this ecosystem and translates it into structured,
-              personalized guidance. More than just analysis, it turns data
-              into understanding — helping golfers learn why things are
-              happening and what to change.
+              AVA Golf is the first platform designed to turn that information
+              into a personalized improvement plan. It connects to the golf tech
+              a player already uses, scores the shots in strokes gained, and
+              ranks each issue by the strokes it costs. Every issue comes with
+              prescribed video lessons from Top 100 instructors, and the lessons
+              evolve with the golfer's game.
             </p>
             <p>
-              By identifying patterns across a player's performance, AVA Golf
-              delivers targeted, video-based progressions that educate as they
-              guide — building knowledge, reinforcing fundamentals, and
-              developing lasting skill.
+              With the Swing Analyzer, golfers record or upload a swing, step
+              through ten positions from address to finish, see it as a 3D
+              model, and link it to the launch monitor shot it produced. Course
+              Strategy uses their own distances and misses to plan each hole
+              before they play it.
             </p>
             <p>
-              Rather than overwhelming golfers with more metrics or endless
-              drills, AVA Golf focuses on what matters most: clarity, progression,
-              and comprehension.
+              A golfer can also invite their own coach, free of charge, to
+              review rounds and swings and leave voice notes. Trends then show
+              how their handicap and each part of their game are moving over
+              time.
             </p>
             <p>
-              The result is a smarter, more disciplined approach to golf improvement
-              — a system that doesn't just direct golfers, but teaches them to
-              think, adapt, and ultimately master their game with confidence.
+              AVA Golf is available as an iPhone and iPad app and as a web app.
             </p>
           </div>
-          <p class="text-body-strong text-dark-green-900 mt-6">When to use</p>
-          <p class="text-body-mono text-dark-green-700 mt-1">
-            For press, partnerships, and when we want to dive a little deeper
-            into explaining who and what we are. Also important for onboarding
-            internally so everyone starts off with the same understanding.
-          </p>
         </div>
       </div>
+    </section>
+
+    <!-- KEY FACTS -->
+    <section class="render-when-near border-t border-green-500/30 pt-12">
+      <h2 class="text-h2 text-dark-green-900 mb-6">Key Facts</h2>
+      <dl class="max-w-4xl">
+        {
+          facts.map((f) => (
+            <div class="grid grid-cols-1 gap-1 border-b border-green-500/30 py-4 md:grid-cols-[1fr_2fr] md:gap-6">
+              <dt class="text-body-strong text-dark-green-900">{f.label}</dt>
+              <dd class="text-body text-dark-green-700">
+                {f.href ? (
+                  <a href={f.href} class="text-dark-green-900 underline underline-offset-4 hover:decoration-2">{f.value}</a>
+                ) : (
+                  f.value
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </section>
 
     <!-- WHAT / HOW / WHY -->
     <section class="render-when-near border-t border-green-500/30 pt-12">
       <h2 class="text-h2 text-dark-green-900 mb-4">What, How + Why</h2>
       <p class="text-body text-dark-green-700 max-w-3xl">
-        Understanding the what, the how, and the why creates clarity at every
-        level of the brand. The <em>what</em> defines what we offer, the <em>how</em>
-        explains the unique way we deliver value, and the <em>why</em> captures
-        the deeper purpose that drives it. Together, they create a consistent
-        foundation for decision-making, communication, and customer experience
-        — ensuring the brand is not only understood, but felt and remembered.
+        What AVA Golf offers, the way it works, and the reason it exists.
       </p>
 
       <div class="grid grid-cols-1 gap-10 mt-12 md:grid-cols-3">
@@ -126,40 +142,19 @@ video-led coaching from Top 100 instructors.
       </div>
     </section>
 
-    <!-- PERSONALITY + NAMING -->
+    <!-- NAMING -->
     <section class="render-when-near border-t border-green-500/30 pt-12">
-      <h2 class="text-h2 text-dark-green-900 mb-4">Our Personality + Name Use</h2>
-      <p class="text-body text-dark-green-700 max-w-3xl">
-        Establishing a clear naming structure helps define both the clarity
-        and personality of the brand. AVA Golf should be used when introducing
-        the brand to provide immediate category recognition, while AVA
-        represents the more human, conversational identity of the platform once
-        context has been established. This distinction ensures consistency in
-        communication, strengthens brand personality, and creates flexibility
-        for the brand to evolve beyond golf in the future.
-      </p>
-
-      <div class="grid grid-cols-1 gap-10 mt-12 md:grid-cols-2">
-        <article>
-          <h3 class="text-h2 text-dark-green-900 mb-4">AVA Golf</h3>
-          <p class="text-body text-dark-green-700">
-            AVA Golf is the primary brand name and should be used in all
-            external communications where the brand is introduced for the first
-            time. It provides immediate context for what the company does and
-            the category in which it operates, ensuring clarity for new
-            audiences encountering the brand.
-          </p>
-        </article>
-        <article>
-          <h3 class="text-h2 text-dark-green-900 mb-4">AVA</h3>
-          <div class="text-body text-dark-green-700 space-y-4">
-            <p>
-              This reflects a more human, conversational identity and reinforces
-              the idea of AVA as an intelligent companion guiding golfers
-              through their improvement journey.
-            </p>
-          </div>
-        </article>
+      <h2 class="text-h2 text-dark-green-900 mb-4">Name Use</h2>
+      <div class="text-body text-dark-green-700 max-w-3xl space-y-4">
+        <p>
+          The name is always AVA Golf, in full, with AVA in capitals. That
+          applies to headlines, captions and every later mention in a story, as
+          well as the first.
+        </p>
+        <p>
+          The version for coaches is called AVA Golf for Coaches. Feature names
+          are capitalized: Swing Analyzer, Ghost Mode and Course Strategy.
+        </p>
       </div>
     </section>
   </div>

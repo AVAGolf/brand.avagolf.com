@@ -1,0 +1,102 @@
+---
+import { svgSize } from "../lib/imageSize";
+
+// One logo on a choice of backgrounds. The picture and the download links
+// change together, so visitors get the version they are looking at. Plain radio
+// buttons and CSS: it needs no script.
+interface Props {
+  title: string;
+  /** Basename part in public/brand/logo-marks/download/. */
+  file: string;
+  sizeClass: string;
+}
+
+const { title, file, sizeClass } = Astro.props;
+
+const DIR = "/brand/logo-marks/download";
+const backgrounds = [
+  { key: "dark", label: "Dark", box: "bg-dark-green-700" },
+  { key: "mid", label: "Mid", box: "bg-green-500" },
+  { key: "light", label: "Light", box: "bg-yellow-500" },
+];
+const src = (key: string, ext: string) =>
+  `${DIR}/avagolf-${file}-for-${key}-backgrounds.${ext}`;
+---
+
+<div class="logo-download">
+  {
+    backgrounds.map((b) => (
+      <div
+        data-panel={b.key}
+        class:list={[b.box, "aspect-[16/9] w-full items-center justify-center rounded-lg p-8"]}
+      >
+        <img
+          src={src(b.key, "svg")}
+          {...svgSize(src(b.key, "svg"))}
+          alt={`${title} on a ${b.label.toLowerCase()} background`}
+          class:list={[sizeClass, "w-auto max-w-full object-contain"]}
+          loading="lazy"
+        />
+      </div>
+    ))
+  }
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+    <fieldset class="flex flex-wrap items-center gap-5">
+      <legend class="sr-only">{title} background</legend>
+      {
+        backgrounds.map((b, i) => (
+          <label class="text-body text-dark-green-900 flex cursor-pointer items-center gap-2">
+            <input
+              type="radio"
+              name={`logo-${file}`}
+              value={b.key}
+              checked={i === 0}
+              autocomplete="off"
+              class="sr-only"
+            />
+            <span
+              aria-hidden="true"
+              class:list={[b.box, "swatch h-6 w-6 rounded-full"]}
+            />
+            {b.label}
+          </label>
+        ))
+      }
+    </fieldset>
+    {
+      backgrounds.map((b) => (
+        <div data-panel={b.key} class="gap-3">
+          {["PNG", "SVG"].map((f) => (
+            <a
+              href={src(b.key, f.toLowerCase())}
+              download
+              aria-label={`Download ${f}: ${title} for ${b.label.toLowerCase()} backgrounds`}
+              class="text-dark-green-900 hover:bg-dark-green-700 flex h-9 items-center rounded-full border-2 border-green-500 px-4 text-xs font-medium uppercase tracking-[0.05em] transition-colors hover:text-white"
+            >
+              Download {f}
+            </a>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  [data-panel] {
+    display: none;
+  }
+  .logo-download:has(input[value="dark"]:checked) [data-panel="dark"],
+  .logo-download:has(input[value="mid"]:checked) [data-panel="mid"],
+  .logo-download:has(input[value="light"]:checked) [data-panel="light"] {
+    display: flex;
+  }
+  input:checked + .swatch {
+    outline: 2px solid var(--color-dark-green-900);
+    outline-offset: 2px;
+  }
+  input:focus-visible + .swatch {
+    outline: 3px solid var(--color-green-500);
+    outline-offset: 3px;
+  }
+</style>

@@ -1,65 +1,50 @@
 ---
 import BrandLayout from "../layouts/BrandLayout.astro";
+import LogoDownload from "../components/LogoDownload.astro";
 import LogoBackgroundBox from "../components/LogoBackgroundBox.astro";
+import { PACK_PATH } from "../lib/brandPack";
 import { svgSize } from "../lib/imageSize";
 
 const SVG = "/brand/logo-marks/svg";
 
-// Variants in the order Figma presents them, grouped by tier.
-const groups = [
+// In the order people are likely to need them. The files are the official ®
+// set from the brand pack.
+const logos = [
   {
-    eyebrow: "Main Logo",
-    body: "Our primary logo.",
-    variants: [
-      {
-        title: "Side by Side",
-        body: "This is our primary logo and is a combination mark. It should be used whenever possible and when it's important for the brand name to be present. It works best in horizontal formats. If there is limited horizontal space a stacked version of the logo is recommended to use.",
-        file: "avagolf-sxs-light.svg",
-        sizeClass: "h-16 md:h-20",
-      },
-    ],
+    title: "Side by Side",
+    body: "This is our main logo. Use it whenever there's room.",
+    file: "side-by-side",
+    sizeClass: "h-16 md:h-20",
   },
   {
-    eyebrow: "Secondary Logos",
-    body: "Fallbacks to the primary, with additional preferences.",
-    variants: [
-      {
-        title: "Icon",
-        body: "This is our icon. It can be used independently without a wordmark and should be used where people are either familiar with the brand, or we want to create curiosity and/or use it more graphically as a stylistic element.",
-        file: "avagolf-icon-light.svg",
-        sizeClass: "h-32 md:h-40",
-      },
-      {
-        title: "Stacked Logo",
-        body: "The stacked logo is a fallback to the primary logo for when we have limited horizontal space or if visually it is more appeasing to use this.",
-        file: "avagolf-stacked-logo-light.svg",
-        sizeClass: "h-40 md:h-48",
-      },
-    ],
+    title: "Stacked Logo",
+    body: "Use it when the side by side logo is too wide for the space.",
+    file: "stacked-logo",
+    sizeClass: "h-28 md:h-40",
   },
   {
-    eyebrow: "Tertiary Logos",
-    body: "Fallbacks to the primary, with additional preferences.",
-    variants: [
-      {
-        title: "Wordmark",
-        body: "This the primary wordmark, it should be used where we have extremely wide horizontal spaces and want to give impact of the brand name.",
-        file: "avagolf-wordmark-light.svg",
-        sizeClass: "h-8 md:h-10",
-      },
-      {
-        title: "Stacked Wordmark",
-        body: "This is the secondary wordmark, to be used as a fallback to the primary where there is less horizontal space but where the primary objective is still solely on the brand name.",
-        file: "avagolf-stacked-wordmark-light.svg",
-        sizeClass: "h-20 md:h-24",
-      },
-      {
-        title: "Small Stacked Logo",
-        body: "This is a variation of the stacked logo designed as as fallback to it where there is even less horizontal space. It should only be used if all other logos in the family do not work well.",
-        file: "avagolf-stacked-logo-small-light.svg",
-        sizeClass: "h-24 md:h-28",
-      },
-    ],
+    title: "Small Stacked Logo",
+    body: "For the tightest spaces, when none of the other logos fit.",
+    file: "small-stacked-logo",
+    sizeClass: "h-24 md:h-28",
+  },
+  {
+    title: "Icon",
+    body: "Use it on its own where people already know AVA Golf, or as a graphic element.",
+    file: "icon",
+    sizeClass: "h-24 md:h-32",
+  },
+  {
+    title: "Wordmark",
+    body: "The name on its own, for very wide spaces.",
+    file: "wordmark",
+    sizeClass: "h-8 md:h-10",
+  },
+  {
+    title: "Stacked Wordmark",
+    body: "The name on its own, when the wordmark is too wide for the space.",
+    file: "stacked-wordmark",
+    sizeClass: "h-20 md:h-24",
   },
 ];
 
@@ -98,11 +83,6 @@ const donts = [
     label: "DO NOT use 'AVA' independently.",
     file: "avagolf-sxs-black.svg",
     style: "clip-path: inset(0 65% 0 0); transform: scale(1.3); transform-origin: left center;",
-  },
-  {
-    label: "DO NOT stylize the logo in any way such as adding strokes, glows and shadows etc.",
-    file: "avagolf-sxs-black.svg",
-    style: "filter: drop-shadow(2px 2px 0 #ffe708) drop-shadow(-2px -2px 0 #ff4a4a);",
   },
   {
     label: "DO NOT outline the logos.",
@@ -150,37 +130,35 @@ interface BackgroundSection {
 const backgroundSections: BackgroundSection[] = [
   {
     title: "Dark + Imagery",
-    body: "These light variations of the logo are best used on dark backgrounds and when required for use over imagery or video. Wordmarks use the white mono versions.",
+    body: "Use the yellow and green logo with white lettering on dark backgrounds, photos and video. This is the version to use whenever you can.",
     layout: "grid" as const,
-    aspectClass: "aspect-[16/9]",
+    aspectClass: "sm:aspect-[16/9]",
     boxes: [
       {
         style: "background: radial-gradient(circle at 70% 30%, #225142 0%, #070e0c 80%);",
         marks: {
-          primary: { file: "avagolf-sxs-white.svg", alt: "White side-by-side on dark" },
-          icon: { file: "avagolf-icon-white.svg", alt: "White icon" },
-          stacked: { file: "avagolf-stacked-logo-white.svg", alt: "White stacked logo" },
-          stackedSmall: { file: "avagolf-stacked-logo-small-white.svg", alt: "White small stacked logo" },
+          primary: { file: "avagolf-sxs-light.svg", alt: "Full-color side-by-side on dark" },
+          icon: { file: "avagolf-icon-light.svg", alt: "Full-color icon" },
+          stacked: { file: "avagolf-stacked-logo-light.svg", alt: "Full-color stacked logo" },
+          stackedSmall: { file: "avagolf-stacked-logo-small-light.svg", alt: "Full-color small stacked logo" },
         },
       },
       {
-        style: "background: linear-gradient(180deg, #1a4d2e 0%, #2d6b3c 40%, #4a8c3a 100%);",
-        overlayStyle:
-          "background-image: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 40%);",
+        style: "background: linear-gradient(rgba(22,56,46,0.7), rgba(22,56,46,0.7)), url(/brand/logo-marks/background-imagery.webp) center / cover;",
         marks: {
-          primary: { file: "avagolf-sxs-white.svg", alt: "White side-by-side on photo" },
-          icon: { file: "avagolf-icon-white.svg", alt: "White icon on photo" },
-          stacked: { file: "avagolf-stacked-logo-white.svg", alt: "White stacked logo on photo" },
-          stackedSmall: { file: "avagolf-stacked-logo-small-white.svg", alt: "White small stacked logo on photo" },
+          primary: { file: "avagolf-sxs-light.svg", alt: "Full-color side-by-side on photo" },
+          icon: { file: "avagolf-icon-light.svg", alt: "Full-color icon on photo" },
+          stacked: { file: "avagolf-stacked-logo-light.svg", alt: "Full-color stacked logo on photo" },
+          stackedSmall: { file: "avagolf-stacked-logo-small-light.svg", alt: "Full-color small stacked logo on photo" },
         },
       },
     ],
   },
   {
     title: "Mid",
-    body: "These are fallbacks to the dark + imagery backgrounds, for use when the background is close to the green used. The green in the icon is switched out for a darker green for contrast. Wordmarks use the white mono versions.",
+    body: "Use this version when the background is close to the green in the logo. The icon switches to a darker green so it still stands out.",
     layout: "grid" as const,
-    aspectClass: "aspect-[16/9]",
+    aspectClass: "sm:aspect-[16/9]",
     boxes: [
       {
         class: "bg-green-500",
@@ -204,9 +182,9 @@ const backgroundSections: BackgroundSection[] = [
   },
   {
     title: "Light + Bright",
-    body: "These dark variations of the logo are best used on light and bright backgrounds, they should not be used over imagery or video and should always be as a secondary option fallback. Wordmarks use the white dark versions.",
+    body: "Use the green logo with dark lettering on light or bright backgrounds, such as yellow. Don't place it over photos or video. If you can choose the background, go with a dark one and the yellow and green logo.",
     layout: "standalone" as const,
-    aspectClass: "aspect-[16/6]",
+    aspectClass: "aspect-[16/9] sm:aspect-[16/6]",
     boxes: [
       {
         class: "bg-yellow-500",
@@ -221,9 +199,9 @@ const backgroundSections: BackgroundSection[] = [
   },
   {
     title: "Mono",
-    body: "These are for when color is not available or the logo needs to be colored to work with a partner's brand.",
+    body: "The all-black and all-white logos are rarely used. They're for one-color printing, or for a partner's layout that only allows a single color. Both are in the Brand Pack.",
     layout: "grid" as const,
-    aspectClass: "aspect-[16/6]",
+    aspectClass: "sm:aspect-[16/6]",
     boxes: [
       {
         class: "bg-white",
@@ -254,18 +232,6 @@ const backgroundSections: BackgroundSection[] = [
   title="Logo Marks"
 >
   <div class="mx-auto max-w-6xl space-y-16">
-    <!-- OUR LOGOS INTRO -->
-    <section class="max-w-2xl">
-      <h2 class="text-h2 text-dark-green-900 mb-4">Our Logos</h2>
-      <p class="text-body text-dark-green-700">
-        Our logos are the most recognizable symbol of the brand, serving as a
-        visual anchor that creates familiarity, builds trust, and ensures
-        consistent recognition across every touchpoint. We have a family of
-        different lock-ups that are best suited for different applications. This
-        outlines how best to use them.
-      </p>
-    </section>
-
     <!-- LOGO FAMILY -->
     <section
       class="grid grid-cols-1 gap-8 md:grid-cols-[1fr_2fr] md:items-start"
@@ -273,9 +239,18 @@ const backgroundSections: BackgroundSection[] = [
       <div>
         <h2 class="text-h2 text-dark-green-900 mb-3">Logo Family</h2>
         <p class="text-body text-dark-green-700">
-          Our logo family is made up of 6 different lock-ups. These consist of
-          combination marks, wordmarks and an icon.
+          The AVA Golf logo comes in six versions. Use the side by side logo
+          whenever there's room for it. The other five are for narrow or very
+          wide spaces, and for places where the icon can stand on its own.
         </p>
+        <a
+          href={PACK_PATH}
+          download
+          class="text-button text-dark-green-900 mt-6 inline-flex h-12 items-center justify-center rounded-full bg-yellow-300 px-6 transition-opacity hover:opacity-90"
+          style="letter-spacing:0.1em;"
+        >
+          Download Brand Pack
+        </a>
       </div>
       <div
         class="bg-dark-green-700 flex aspect-[16/9] w-full flex-col items-center justify-center gap-6 rounded-lg p-8 md:gap-8 md:p-12"
@@ -329,41 +304,25 @@ const backgroundSections: BackgroundSection[] = [
       </div>
     </section>
 
-    <!-- VARIANTS GROUPED BY TIER -->
+    <!-- EACH LOGO, WITH DOWNLOADS -->
     {
-      groups.map((group) => (
-        <>
-          <section class="border-t border-green-300/40 pt-12">
-            <h2 class="text-h2 text-dark-green-900 mb-3">{group.eyebrow}</h2>
-            <p class="text-body text-dark-green-700">{group.body}</p>
-          </section>
-          {group.variants.map((v) => (
-            <section class="render-when-near grid grid-cols-1 gap-8 md:grid-cols-[1fr_2fr] md:items-start">
-              <div>
-                <h3 class="text-h2 text-dark-green-900 mb-3">{v.title}</h3>
-                <p class="text-body text-dark-green-700">{v.body}</p>
-              </div>
-              <div class="bg-dark-green-700 flex aspect-[16/9] w-full items-center justify-center rounded-lg p-8">
-                <img
-                  src={`${SVG}/${v.file}`}
-                  {...svgSize(`${SVG}/${v.file}`)}
-                  alt={`${v.title} mark`}
-                  class:list={[v.sizeClass, "w-auto"]}
-                  loading="lazy"
-                />
-              </div>
-            </section>
-          ))}
-        </>
+      logos.map((logo) => (
+        <section class="render-when-near grid grid-cols-1 gap-8 border-t border-green-300/40 pt-12 md:grid-cols-[1fr_2fr] md:items-start">
+          <div>
+            <h2 class="text-h2 text-dark-green-900 mb-3">{logo.title}</h2>
+            <p class="text-body text-dark-green-700">{logo.body}</p>
+          </div>
+          <LogoDownload title={logo.title} file={logo.file} sizeClass={logo.sizeClass} />
+        </section>
       ))
     }
 
     <!-- COLOR + BACKGROUND USE INTRO -->
     <section class="border-t border-green-300/40 pt-12">
-      <h2 class="text-h2 text-dark-green-900 mb-3">Color + Background Use</h2>
+      <h2 class="text-h2 text-dark-green-900 mb-3">Which Color to Use</h2>
       <p class="text-body text-dark-green-700 max-w-2xl">
-        We have variations of each logo based on its environment, so that the
-        logo always looks its best and maintains good contrast for full impact.
+        Pick the logo color by what it sits on. Most of the time that means the
+        one for dark backgrounds.
       </p>
     </section>
 
@@ -382,10 +341,10 @@ const backgroundSections: BackgroundSection[] = [
               marks={section.boxes[0].marks}
             />
           ) : (
-            <div class:list={["grid w-full grid-cols-2 gap-4", section.aspectClass]}>
+            <div class:list={["grid w-full grid-cols-1 gap-4 sm:grid-cols-2", section.aspectClass]}>
               {section.boxes.map((box) => (
                 <LogoBackgroundBox
-                  class={box.class}
+                  class={`${box.class ?? ""} max-sm:aspect-[16/9]`}
                   style={box.style}
                   overlayStyle={box.overlayStyle}
                   marks={box.marks}
@@ -416,7 +375,7 @@ const backgroundSections: BackgroundSection[] = [
           Minimum clearspace on wordmarks is 100% of the Y axis.
         </p>
         <p class="text-body text-dark-green-700 mt-4">
-          Clearspace excludes the TM symbol for the purposes of boundaries.
+          Clearspace excludes the ® and ™ symbols for the purposes of boundaries.
         </p>
       </div>
       <div class="bg-grey-300 flex aspect-[16/9] w-full flex-col items-center justify-around gap-8 rounded-lg p-10 md:p-14">
@@ -444,7 +403,7 @@ const backgroundSections: BackgroundSection[] = [
             src={`${SVG}/avagolf-wordmark-dark.svg`}
             {...svgSize(`${SVG}/avagolf-wordmark-dark.svg`)}
             alt="Wordmark with clearspace guides"
-            class="relative h-6 w-auto md:h-8"
+            class="relative h-4 w-auto md:h-8"
             loading="lazy"
           />
           <span

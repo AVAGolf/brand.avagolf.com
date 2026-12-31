@@ -4,15 +4,27 @@ import BrandLayout from "../layouts/BrandLayout.astro";
 const segments = [
     {
         title: "The Competitive Improver",
-        body: "Dedicated golfers who actively work to lower their handicap and measure progress. They take pride in their form and how they compare to their friends. They take lessons, analyze their rounds, and invest in tools that help them improve. They value structure and clarity in their development rather than scattered tips or guesswork.",
+        body: "Works to lower their handicap and keeps track of it. They take lessons, look back over their rounds, and care how they compare with the golfers they play with. They want to know which part of their game to work on first.",
     },
     {
         title: "The Tech-Enabled Golfer",
-        body: "Golfers who already use simulators, launch monitors, shot-tracking apps, or swing analysis tools. They appreciate data but often struggle to interpret it effectively. AVA Golf becomes the system that connects and translates this information into clear actions.",
+        body: "Already uses a simulator, launch monitor or shot tracker. They have plenty of numbers and want them in one place, with an answer about what to do next.",
     },
     {
         title: "The Self-Guided Athlete",
-        body: "Golfers who want to take ownership of their improvement. They practice independently, study their performance, and seek marginal gains through disciplined effort. AVA Golf empowers them with a structured pathway that helps them to master their game with confidence.",
+        body: "Practices on their own and takes charge of their own improvement. They want a plan for each session and a way to see that it is working.",
+    },
+    {
+        title: "The Golfer with a Coach",
+        body: "Takes lessons and wants more from them. They share their rounds, sessions and swings with their coach, so the next lesson starts from what happened on the course.",
+    },
+    {
+        title: "The Coach",
+        body: "Gives lessons at a club, a range or an indoor facility, and often sees a student for only an hour at a time. They want to know how each student is playing between lessons, spend lesson time on what is costing the most strokes, and see whether the changes are holding up on the course.",
+    },
+    {
+        title: "The Academy",
+        body: "Has several coaches teaching under one name, at a club, a range or an indoor facility. Every coach on staff can use AVA Golf for Coaches for free, each with their own students.",
     },
 ];
 ---
@@ -22,20 +34,15 @@ const segments = [
         <section>
             <h2 class="text-h2 text-dark-green-900 mb-4">Our Audience</h2>
             <p class="text-body text-dark-green-700 max-w-3xl">
-                AVA Golf is built for committed golfers who are actively invested in
-                improving their performance. They are data-aware, self-motivated
-                players who use technology, track progress, and value structured
-                guidance over guesswork. Whether through simulators, coaching,
-                or independent practice, they are constantly seeking smarter
-                ways to refine their game and gain a competitive edge.
-                Every decision we make — in how we
-communicate, design, and deliver — is shaped by a deep understanding of who they are
-and what drives them.
+                AVA Golf is for golfers who are serious about getting better,
+                whatever their handicap and whatever equipment they own. Some
+                practice on a simulator, some track every round, and some work
+                with a coach. It is also for the coaches and academies who teach them.
             </p>
         </section>
 
         <section class="border-t border-green-500/30 pt-12">
-            <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+            <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
                 {
                     segments.map((s) => (
                         <article>
@@ -52,7 +59,7 @@ and what drives them.
         </section>
 
         <section class="border-t border-green-500/30 pt-12">
-            <div class="grid grid-cols-1 gap-10 md:grid-cols-2">
+            <div class="max-w-3xl">
                 <article>
                     <h3 class="text-h2 text-dark-green-900 mb-4">
                         We Are <span
@@ -61,21 +68,9 @@ and what drives them.
                         >
                     </h3>
                     <p class="text-body text-dark-green-700">
-                        AVA Golf is for golfers who are serious about improvement — committed players who
-already invest in their game and are ready to take that commitment further. This is not
-an entry-level platform, and it is never elitist. Progress here is earned through data,
-discipline, and honest self-assessment.
+                        AVA Golf is not a first introduction to the game, and it is
+                        never elitist. It is not a GPS or a rangefinder. It works with the golf tech a player already has.
                     </p>
-                </article>
-                <article>
-                    <h3 class="text-h2 text-dark-green-900 mb-4">Considerations</h3>
-                    <div class="text-body text-dark-green-700 space-y-4">
-                        <p>
-                            While AVA is designed for the committed golfer, we are dedicated to making that path
-as accessible as possible — building a platform, instructor base, and community that
-reflects the full diversity of golfers who take their game seriously.
-                        </p>
-                    </div>
                 </article>
             </div>
         </section>

@@ -1,7 +1,7 @@
 ---
 import BrandLayout from "../layouts/BrandLayout.astro";
 import ColorSwatch from "../components/ColorSwatch.astro";
-import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients } from "../lib/colors";
+import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients, appColors } from "../lib/colors";
 ---
 
 <BrandLayout
@@ -18,22 +18,22 @@ import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients } f
       </header>
 
       <!-- Hero grid: 2 large greens + a stacked yellow/white column -->
-      <div class="mb-12 grid grid-cols-5 gap-2" style="aspect-ratio: 5 / 2;">
+      <div class="mb-12 grid grid-cols-2 gap-2 md:aspect-[5/2] md:grid-cols-5">
         <ColorSwatch
           name="green-500"
           hex="#349683"
           textClass="text-white"
           size="lg"
-          class="col-span-2 h-full"
+          class="aspect-square md:col-span-2 md:aspect-auto md:h-full"
         />
         <ColorSwatch
           name="green-900"
           hex="#16382E"
           textClass="text-white"
           size="lg"
-          class="col-span-2 h-full"
+          class="aspect-square md:col-span-2 md:aspect-auto md:h-full"
         />
-        <div class="col-span-1 flex flex-col gap-2">
+        <div class="col-span-2 flex flex-col gap-2 md:col-span-1">
           <ColorSwatch name="yellow-500" hex="#FFE708" textClass="text-dark-green-900" size="sm" class="flex-1" />
           <ColorSwatch name="yellow-300" hex="#FFFF4A" textClass="text-dark-green-900" size="sm" class="flex-1" />
           <ColorSwatch name="white" hex="#FFFFFF" textClass="text-dark-green-900" size="sm" class="flex-1" />
@@ -43,7 +43,7 @@ import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients } f
       <!-- Greens row -->
       <div class="mb-10">
         <h3 class="text-eyebrow text-dark-green-900 mb-4">Green</h3>
-        <div class="grid grid-cols-4 gap-2">
+        <div class="grid grid-cols-2 gap-2 md:grid-cols-4">
           {greens.map((c) => (
             <ColorSwatch
               name={c.name}
@@ -59,7 +59,7 @@ import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients } f
       <!-- Yellows row -->
       <div class="mb-10">
         <h3 class="text-eyebrow text-dark-green-900 mb-4">Yellow</h3>
-        <div class="grid grid-cols-4 gap-2">
+        <div class="grid grid-cols-2 gap-2 md:grid-cols-4">
           {yellows.map((c) => (
             <ColorSwatch
               name={c.name}
@@ -75,7 +75,7 @@ import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients } f
       <!-- Neutrals row -->
       <div>
         <h3 class="text-eyebrow text-dark-green-900 mb-4">White / Grey</h3>
-        <div class="grid grid-cols-4 gap-2">
+        <div class="grid grid-cols-2 gap-2 md:grid-cols-4">
           {neutrals.map((c) => (
             <ColorSwatch
               name={c.name}
@@ -97,7 +97,7 @@ import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients } f
 
       <div class="mb-10">
         <h3 class="text-eyebrow text-dark-green-900 mb-4">Bright Green</h3>
-        <div class="grid grid-cols-4 gap-2">
+        <div class="grid grid-cols-2 gap-2 md:grid-cols-4">
           {brightGreen.map((c) => (
             <ColorSwatch
               name={c.name}
@@ -112,7 +112,7 @@ import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients } f
 
       <div>
         <h3 class="text-eyebrow text-dark-green-900 mb-4">Dark Green</h3>
-        <div class="grid grid-cols-4 gap-2">
+        <div class="grid grid-cols-2 gap-2 md:grid-cols-4">
           {darkGreens.map((c) => (
             <ColorSwatch
               name={c.name}
@@ -132,13 +132,43 @@ import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients } f
         <h2 class="text-h2 text-dark-green-900 mb-3">Red</h2>
       </header>
 
-      <div class="grid grid-cols-5 gap-2">
+      <div class="grid grid-cols-2 gap-2 md:grid-cols-5">
         {reds.map((c) => (
           <ColorSwatch
             name={c.name}
             hex={c.hex}
             textClass={c.text}
             class="aspect-[3/2]"
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- IN THE APP -->
+    <section class="render-when-near">
+      <header class="mb-8 border-t border-green-500/30 pt-12">
+        <h2 class="text-h2 text-dark-green-900 mb-3">In the App</h2>
+        <div class="text-body text-dark-green-700 max-w-3xl space-y-4">
+          <p>
+            The phone and web apps use the same greens, yellow and red as the
+            rest of the brand. Headers and navigation are dark green, and the
+            golfer's own information sits below on a warm off-white.
+          </p>
+          <p>
+            Color carries meaning on a chart. Green is strokes gained, red is
+            strokes lost, and amber is a warning. Yellow marks the main action
+            or the selected item on a dark background.
+          </p>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-2 gap-2 md:grid-cols-3">
+        {appColors.map((c) => (
+          <ColorSwatch
+            name={c.name}
+            hex={c.hex}
+            textClass={c.text}
+            class="aspect-[3/2] border border-green-500/30"
           />
         ))}
       </div>
@@ -152,10 +182,10 @@ import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients } f
       </header>
 
       <!-- Hero gradient strip -->
-      <div class="mb-12 grid grid-cols-3 gap-2" style="aspect-ratio: 3 / 1;">
+      <div class="mb-12 grid grid-cols-1 gap-2 md:aspect-[3/1] md:grid-cols-3">
         {gradients.map((g) => (
           <div
-            class:list={["relative flex flex-col justify-end rounded-md p-8", g.text]}
+            class:list={["relative flex flex-col justify-end rounded-md p-6 md:p-8", g.text]}
             style={`background: linear-gradient(90deg, ${g.from} 0%, ${g.to} 100%)`}
           >
             <p class="text-button">{g.name}</p>
@@ -167,19 +197,19 @@ import { greens, yellows, neutrals, brightGreen, darkGreens, reds, gradients } f
       {gradients.map((g) => (
         <div class="mb-10">
           <h3 class="text-eyebrow text-dark-green-900 mb-4">{g.name}</h3>
-          <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-3">
+          <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-2 md:gap-3">
             <ColorSwatch
               name="From"
               hex={g.from}
               textClass={g.text}
-              class="aspect-[5/2]"
+              class="min-h-32 md:aspect-[5/2]"
             />
             <div class="flex items-center justify-center text-dark-green-700 text-2xl" aria-hidden="true">›</div>
             <ColorSwatch
               name="To"
               hex={g.to}
               textClass={g.text}
-              class="aspect-[5/2]"
+              class="min-h-32 md:aspect-[5/2]"
             />
           </div>
         </div>

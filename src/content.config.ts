@@ -33,9 +33,8 @@ const assets = defineCollection({
         alt: z.string(),
         image: z.string(),
         caption: z.string().optional(),
-        // <image>.<preview> is shown; every <image>.<ext> in formats is offered
-        // as a download, so each referenced file must exist.
-        preview: z.string().default("png"),
+        // <image>-preview-small.webp and -preview-large.webp are shown; every
+        // <image>.<ext> in formats is offered as a download, so each must exist.
         formats: z.array(z.string()).default(["jpg", "png"]),
         body: z.array(z.string()),
       }),

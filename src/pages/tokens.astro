@@ -1,7 +1,7 @@
 ---
 import Footer from "@shared/Footer.astro";
 import Layout from "../layouts/Layout.astro";
-import { allColors } from "../lib/colors";
+import { allColors, appColors } from "../lib/colors";
 
 const typeRamp = [
   { class: "text-display", label: "Display — 64 / 56 ExtraBold Upper" },
@@ -39,7 +39,7 @@ const typeRamp = [
       <h2 class="text-h2 text-yellow-500 mb-8">Color</h2>
       <div class="grid grid-cols-2 gap-2 md:grid-cols-4">
         {
-          allColors.map((c) => (
+          [...allColors, ...appColors].map((c) => (
             <div class="overflow-hidden rounded-md border border-dark-green-300">
               <div
                 class="aspect-[5/3] w-full"
