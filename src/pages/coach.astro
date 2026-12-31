@@ -1,0 +1,226 @@
+---
+import { getCollection } from "astro:content";
+import BrandLayout from "../layouts/BrandLayout.astro";
+import CopyCodeBlock from "../components/CopyCodeBlock.astro";
+import Screenshot from "../components/Screenshot.astro";
+import YouTubePlayer from "../components/YouTubePlayer.astro";
+
+const [screenshots] = await getCollection("screenshots");
+// The coach screens also appear on /application/; both pages read the same
+// entries so the copy and files stay in one place.
+const coachImages = ["coach-student-view", "lesson-voice-note-dispersion", "lesson-voice-note-shot-tracer"];
+const screens = screenshots.data.items.filter((item) => coachImages.includes(item.image));
+
+const features = [
+  {
+    title: "See the Whole Game",
+    body: "Each student's rounds, range sessions, simulator work and swings sit in one account, scored in strokes gained. The coach can see where the shots are going before the lesson starts.",
+  },
+  {
+    title: "Mark It Up",
+    body: "Coaches draw on a chart, circle a pattern or leave a voice note on a single shot. In the Swing Analyzer, they can pin a note to an exact frame of the swing.",
+  },
+  {
+    title: "Keep Every Lesson",
+    body: "Each review saves as a lesson, with the marks, the voice notes and the data together. A coach and student can reopen it months later and see what changed.",
+  },
+];
+
+const facts = [
+  { label: "Name", value: "AVA Golf for Coaches" },
+  { label: "Who it's for", value: "Golf coaches, instructors and academies, and the students they teach" },
+  { label: "Price for coaches", value: "Free, with every feature and unlimited students" },
+  { label: "Price for students", value: "$25 a month or $150 a year for an AVA Golf membership, after a 14-day free trial" },
+  { label: "Student data", value: "Students own their data and choose who has access" },
+];
+
+const audience = [
+  {
+    title: "The Coach",
+    body: "Gives lessons at a club, a range or an indoor facility, and often sees a student for only an hour at a time. They want to know how each student is playing between lessons, spend lesson time on what is costing the most strokes, and see whether the changes are holding up on the course.",
+  },
+  {
+    title: "The Academy",
+    body: "Has several coaches teaching under one name, at a club, a range or an indoor facility. Every coach on staff can use AVA Golf for Coaches for free, each with their own students.",
+  },
+  {
+    title: "The Golfer with a Coach",
+    body: "Already pays for lessons and wants more from them. They share their game with their coach, so the next lesson starts from what happened on the course.",
+  },
+];
+
+const banners = [
+  { size: "2400 × 1254", use: "Articles, newsletters and link previews" },
+  { size: "1920 × 1080", use: "Event listings and slides" },
+  { size: "1080 × 1080", use: "Square social posts" },
+  { size: "1080 × 1350", use: "Portrait social posts" },
+].map((b) => ({ ...b, href: `/brand/coach/coach-banner-${b.size.replace(" × ", "x")}.jpg` }));
+
+const embedUrl = "https://www.youtube.com/embed/QB0z1Wvut3Y";
+const embedAttrs = `allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"`;
+const embedCode = `<iframe width="560" height="315" src="${embedUrl}" title="AVA Golf for Coaches" frameborder="0" ${embedAttrs} referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+const embedCodeDisplay = `<iframe
+  src="${embedUrl}"
+  title="AVA Golf for Coaches"
+  ${embedAttrs}
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen
+></iframe>`;
+---
+
+<BrandLayout
+  slug="coach"
+  eyebrow="Brand Elements"
+  title="Coach"
+>
+  <div class="mx-auto max-w-6xl space-y-20">
+    <section>
+      <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
+        <div>
+          <h2 class="text-h2 text-dark-green-900 mb-4">Short Description</h2>
+          <p
+            class="text-dark-green-900"
+            style="font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: 400;"
+          >
+            AVA Golf for Coaches gives coaches and academies one place to see every
+            student's rounds, range sessions and swings, mark them up, and send
+            feedback between lessons. It is free for coaches.
+          </p>
+        </div>
+        <div>
+          <h2 class="text-h2 text-dark-green-900 mb-4">Full Description</h2>
+          <div class="text-body text-dark-green-700 space-y-4">
+            <p>
+              Most coaches see a student for an hour at a time. The rounds and
+              range sessions in between rarely make it back to the lesson.
+            </p>
+            <p>
+              AVA Golf for Coaches shows the coach what a student did between
+              lessons. Students connect the apps and launch monitors they already use, and their
+              coach can open any round, practice session or swing in the same
+              account.
+            </p>
+            <p>
+              From there, a coach can draw on a chart, leave a voice note on a
+              shot, or pin a note to a frame of the swing. The student gets it
+              before they next practice, and the next lesson starts from what
+              happened on the course.
+            </p>
+            <p>
+              Coaches use every feature for free, with no limit on the number of
+              students. Their students need an AVA Golf membership, which is $25 a
+              month or $150 a year after a 14-day free trial.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-green-500/30 pt-12">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+        {
+          features.map((f) => (
+            <article>
+              <h2 class="text-h2 text-dark-green-900 mb-4">{f.title}</h2>
+              <p class="text-body text-dark-green-700">{f.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="border-t border-green-500/30 pt-12">
+      <h2 class="text-h2 text-dark-green-900 mb-4">Key Facts</h2>
+      <dl class="text-body">
+        {
+          facts.map((f) => (
+            <div class="grid grid-cols-1 gap-1 border-b border-green-500/30 py-4 md:grid-cols-[1fr_2fr] md:gap-10">
+              <dt class="text-body-strong text-dark-green-900">{f.label}</dt>
+              <dd class="text-dark-green-700">{f.value}</dd>
+            </div>
+          ))
+        }
+        <div class="grid grid-cols-1 gap-1 py-4 md:grid-cols-[1fr_2fr] md:gap-10">
+          <dt class="text-body-strong text-dark-green-900">Link</dt>
+          <dd class="text-dark-green-700">
+            <a
+              href="https://avagolf.com/coach/"
+              class="text-dark-green-900 underline underline-offset-4 hover:decoration-2">avagolf.com/coach</a
+            >
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="border-t border-green-500/30 pt-12">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+        {
+          audience.map((a) => (
+            <article>
+              <h2 class="text-h2 text-dark-green-900 mb-4">{a.title}</h2>
+              <p class="text-body text-dark-green-700">{a.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="border-t border-green-500/30 pt-12">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-[1fr_2fr] md:items-start">
+        <div>
+          <h2 class="text-h2 text-dark-green-900 mb-4">Coach Logo</h2>
+          <p class="text-body text-dark-green-700">
+            The AVA Golf logo for stories and features about the coaching side
+            of the platform. It is made for dark backgrounds.
+          </p>
+          <p class="text-body mt-6 flex gap-6">
+            <a href="/brand/coach/avagolf-for-coaches.svg" download class="text-dark-green-900 underline underline-offset-4 hover:decoration-2">SVG</a>
+            <a href="/brand/coach/avagolf-for-coaches.png" download class="text-dark-green-900 underline underline-offset-4 hover:decoration-2">PNG</a>
+          </p>
+        </div>
+        <div class="bg-dark-green-500 flex aspect-video items-center justify-center rounded-lg p-10">
+          <img src="/brand/coach/avagolf-for-coaches.svg" alt="AVA Golf for Coaches logo" width="1200" height="433" class="h-auto w-full max-w-lg" />
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-green-500/30 pt-12">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-[1fr_2fr] md:items-start">
+        <div>
+          <h2 class="text-h2 text-dark-green-900 mb-4">Coach Banners</h2>
+          <ul class="text-body text-dark-green-700 space-y-4">
+            {
+              banners.map((b) => (
+                <li>
+                  <a href={b.href} download class="text-dark-green-900 underline underline-offset-4 hover:decoration-2">{b.size}</a>
+                  <br />
+                  {b.use}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <img src="/brand/coach/coach-banner.webp" alt="AVA Golf for Coaches banner, with a student's round on a phone and a coach's swing note on a laptop" width="1600" height="836" loading="lazy" class="h-auto w-full rounded-lg" />
+      </div>
+    </section>
+
+    {screens.map((item) => <Screenshot item={item} divider />)}
+
+    <section class="border-t border-green-500/30 pt-12">
+      <h2 id="coach-video" class="text-h2 text-dark-green-900 mb-4 scroll-mt-32">Coach Video</h2>
+      <p class="text-body text-dark-green-700 mb-8 max-w-3xl">
+        A walkthrough of AVA Golf for Coaches, ready to embed in a story or link
+        to on <a
+          href="https://youtu.be/QB0z1Wvut3Y"
+          class="text-dark-green-900 underline underline-offset-4 hover:decoration-2">YouTube</a
+        >.
+      </p>
+      <div class="max-w-4xl">
+        <YouTubePlayer id="QB0z1Wvut3Y" title="AVA Golf for Coaches video" />
+        <div class="mt-10">
+          <CopyCodeBlock code={embedCode} displayCode={embedCodeDisplay} label="Embed Code" />
+        </div>
+      </div>
+    </section>
+  </div>
+</BrandLayout>

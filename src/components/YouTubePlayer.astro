@@ -1,0 +1,75 @@
+---
+interface Props {
+  /** The YouTube video ID. */
+  id: string;
+  /** Optional share token YouTube adds to embed links. */
+  si?: string;
+  title: string;
+}
+
+const { id, si, title } = Astro.props;
+// What the page itself plays, on click: no cookies until playback, and it
+// starts at once because the click was the visitor's.
+const playerUrl = `https://www.youtube-nocookie.com/embed/${id}?${si ? `si=${si}&` : ""}autoplay=1`;
+// YouTube's own stills. The 4:3 sizes are letterboxed, and object-cover in a
+// 16:9 frame crops exactly the bars away.
+const posterBase = `https://i.ytimg.com/vi_webp/${id}/`;
+---
+
+<!-- A poster and a play button until the visitor presses play. The YouTube
+    player is about 1 MB of script that would otherwise load with the page,
+    above the fold; it now loads on the click, from youtube-nocookie.com
+    (no cookies until playback), and starts playing. -->
+<div
+  class="bg-dark-green-900 relative aspect-video overflow-hidden rounded-lg shadow-lg"
+  data-youtube-player
+  data-src={playerUrl}
+  data-title={title}
+>
+  <button
+    type="button"
+    class="group absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center"
+    aria-label={`Play the ${title}`}
+  >
+    <img
+      src={posterBase + "hqdefault.webp"}
+      srcset={`${posterBase}hqdefault.webp 480w, ${posterBase}sddefault.webp 640w, ${posterBase}maxresdefault.webp 1280w`}
+      sizes="(min-width: 78.25rem) 896px, (min-width: 64rem) calc(100vw - 356px), (min-width: 56.3125rem) calc(100vw - 308px), calc(100vw - 48px)"
+      alt=""
+      width="1280"
+      height="720"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <span
+      aria-hidden="true"
+      class="relative flex h-16 w-16 items-center justify-center rounded-full bg-dark-green-900/80 ring-2 ring-yellow-500 transition-transform group-hover:scale-110 md:h-20 md:w-20"
+    >
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" class="text-yellow-500 ml-1">
+        <path d="M8 5v14l11-7z"></path>
+      </svg>
+    </span>
+  </button>
+</div>
+
+<script>
+  // Swap the poster for the player on the first press.
+  for (const frame of document.querySelectorAll<HTMLElement>("[data-youtube-player]")) {
+    frame.querySelector("button")?.addEventListener(
+      "click",
+      () => {
+        const iframe = document.createElement("iframe");
+        iframe.className = "absolute inset-0 h-full w-full";
+        iframe.src = frame.dataset.src ?? "";
+        iframe.title = frame.dataset.title ?? "";
+        iframe.allow =
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        frame.replaceChildren(iframe);
+        iframe.focus();
+      },
+      { once: true },
+    );
+  }
+</script>

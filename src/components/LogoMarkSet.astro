@@ -26,26 +26,26 @@ const { primary, icon, stacked, stackedSmall, relative = false } = Astro.props;
   class:list={[relative && "relative", "h-6 w-auto md:h-7"]}
   loading="lazy"
 />
-<div class:list={[relative && "relative", "flex w-full items-center justify-around"]}>
+<div class:list={[relative && "relative", "flex w-full items-center justify-around gap-4"]}>
   <img
     src={`${SVG}/${icon.file}`}
     {...svgSize(`${SVG}/${icon.file}`)}
     alt={icon.alt}
-    class="h-8 w-auto md:h-10"
+    class="h-8 w-auto"
     loading="lazy"
   />
   <img
     src={`${SVG}/${stacked.file}`}
     {...svgSize(`${SVG}/${stacked.file}`)}
     alt={stacked.alt}
-    class="h-10 w-auto md:h-12"
+    class="h-9 w-auto"
     loading="lazy"
   />
   <img
     src={`${SVG}/${stackedSmall.file}`}
     {...svgSize(`${SVG}/${stackedSmall.file}`)}
     alt={stackedSmall.alt}
-    class="h-6 w-auto md:h-8"
+    class="h-8 w-auto"
     loading="lazy"
   />
 </div>

@@ -19,13 +19,13 @@ export const sections: Section[] = [
     slug: "logo-marks",
     title: "Logo Marks",
     group: "Core Identity",
-    description: "the six-lockup logo family, color and background variants, clearspace, and logo don'ts",
+    description: "the six-lockup logo family, color and background variants, clearspace, logo don'ts, and downloads",
   },
   {
     slug: "colors",
     title: "Colors",
     group: "Core Identity",
-    description: "primary and secondary palettes with HEX and CMYK values",
+    description: "primary and secondary palettes with HEX and CMYK values, and the colors used in the app",
   },
   {
     slug: "typography",
@@ -43,19 +43,25 @@ export const sections: Section[] = [
     slug: "application",
     title: "Application",
     group: "Brand Elements",
-    description: "approved product screenshots (Ghost Mode, hole-by-hole outcomes, dispersion and putting charts, coach voice notes) with embed code and downloads",
+    description: "approved product screenshots (Swing Analyzer, Course Strategy, Ghost Mode, dispersion and putting charts, coach notes) with embed code and downloads",
   },
   {
     slug: "video",
     title: "Video",
     group: "Brand Elements",
-    description: "the AVA Golf explainer video and its embed code",
+    description: "the AVA Golf explainer video and the AVA Golf for Coaches video, each with its embed code",
+  },
+  {
+    slug: "coach",
+    title: "Coach",
+    group: "Brand Elements",
+    description: "AVA Golf for Coaches: descriptions, key facts, audience, logo, banners, app screens and video for media",
   },
   {
     slug: "overview",
     title: "Overview",
     group: "Communication",
-    description: "tagline, short and full descriptions and when to use each, what/how/why, and name use",
+    description: "tagline, short and full descriptions, key facts, what/how/why, and name use",
   },
   {
     slug: "values",
@@ -79,7 +85,7 @@ export const sections: Section[] = [
     slug: "audience",
     title: "Audience",
     group: "Communication",
-    description: "the three golfer profiles AVA Golf is built for, and who it is not for",
+    description: "the golfers, coaches and academies AVA Golf is built for, and what it is not",
   },
 ];
 

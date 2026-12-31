@@ -57,6 +57,17 @@ export const reds: ColorToken[] = [
   { name: "red-900", hex: "#390D10", text: "text-white" },
 ];
 
+// The app's own surface, text and signal colors, from app.avagolf.com's
+// web/assets/css/main.css. Its greens, yellow and red are the brand ones above.
+export const appColors: ColorToken[] = [
+  { name: "paper", hex: "#FBFAF5", text: "text-dark-green-900" },
+  { name: "paper-sunk", hex: "#F2F0EA", text: "text-dark-green-900" },
+  { name: "line", hex: "#DCD9D0", text: "text-dark-green-900" },
+  { name: "ink", hex: "#0B1F18", text: "text-white" },
+  { name: "ink-muted", hex: "#5A6660", text: "text-white" },
+  { name: "amber", hex: "#F5B719", text: "text-dark-green-900" },
+];
+
 export const gradients: GradientToken[] = [
   { name: "green-fade", from: "#349683", to: "#16382E", text: "text-white" },
   { name: "dark-green-fade", from: "#16382E", to: "#070E0C", text: "text-white" },

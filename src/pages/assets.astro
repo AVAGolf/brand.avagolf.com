@@ -11,9 +11,14 @@ const items = assets.data.items;
   slug="assets"
   eyebrow="Brand Elements"
   title="Assets"
-  subtitle="Part of our brand identity is made up of brand elements, this include textures, graphics and icons."
 >
   <div class="mx-auto max-w-6xl space-y-20">
+    <p class="text-body text-dark-green-700 text-center">
+      Looking for a logo? Download it from <a
+        href="/logo-marks/"
+        class="text-dark-green-900 underline underline-offset-4 hover:decoration-2">Logo Marks</a
+      >.
+    </p>
     {items.map((item, i) => <Asset item={item} divider={i > 0} />)}
   </div>
 </BrandLayout>

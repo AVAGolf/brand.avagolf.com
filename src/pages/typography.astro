@@ -14,17 +14,37 @@ const dmMonoWeights = [
   { name: "Medium", weight: 500 },
 ];
 
+// How app.avagolf.com sets type today (its docs/design-system/tokens.md).
+const appType = [
+  {
+    title: "Construct Mono",
+    sample: "Approach",
+    style: "font-family: var(--font-stat); font-size: 32px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase;",
+    body: "Screen titles, in uppercase, and the one large number a screen opens on, such as the golfer's handicap on Home.",
+  },
+  {
+    title: "Google Sans Flex",
+    sample: "Where Your Approaches Finish",
+    style: "font-family: var(--font-sans); font-size: 20px; line-height: 1.2; font-weight: 600;",
+    body: "Card titles in SemiBold and reading text in Regular. Both use upper and lower case.",
+  },
+  {
+    title: "DM Mono",
+    sample: "Avg leave 61 ft",
+    style: "font-family: var(--font-mono); font-size: 22px; line-height: 1;",
+    body: "Stats, chart figures, buttons and navigation. Labels are small and uppercase.",
+  },
+];
 ---
 
 <BrandLayout
   slug="typography"
   eyebrow="Core Identity"
   title="Typography"
-  subtitle="We use three fonts, with Google Sans Flex being our main font family. This is supported by Construct Mono and DM Mono."
 >
   <div class="mx-auto max-w-6xl space-y-20">
     <!-- DISPLAY TYPE -->
-    <section>
+    <section class="@container">
       <header class="mb-8">
         <h2 class="text-h2 text-dark-green-900 mb-3">Display Type</h2>
         <p class="text-body text-dark-green-700 max-w-3xl">
@@ -38,7 +58,7 @@ const dmMonoWeights = [
       </header>
       <p
         class="text-dark-green-900 uppercase whitespace-pre-line"
-        style="font-family: var(--font-display); font-weight: 1000; font-size: clamp(40px, 6vw, 80px); line-height: 0.95;"
+        style="font-family: var(--font-display); font-weight: 1000; font-size: min(80px, 7.3cqw); line-height: 0.95;"
       >
         {alphabet}
       </p>
@@ -59,16 +79,16 @@ const dmMonoWeights = [
         </p>
       </header>
 
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
         {
           sansWeights.map((w) => (
-            <div>
+            <div class="@container">
               <p class="text-micro text-dark-green-700 mb-4">
                 Google Sans Flex — {w.name}
               </p>
               <p
                 class="text-dark-green-900 whitespace-pre-line"
-                style={`font-family: var(--font-sans); font-weight: ${w.weight}; font-size: 28px; line-height: 34px;`}
+                style={`font-family: var(--font-sans); font-weight: ${w.weight}; font-size: min(28px, 8.1cqw); line-height: 1.2;`}
               >
                 {alphabet}
               </p>
@@ -80,7 +100,7 @@ const dmMonoWeights = [
     </section>
 
     <!-- SECONDARY DISPLAY -->
-    <section class="render-when-near">
+    <section class="render-when-near @container">
       <header class="mb-8 border-t border-green-500/30 pt-12">
         <h2 class="text-h2 text-dark-green-900 mb-3">Secondary Display Type</h2>
         <p class="text-body text-dark-green-700 max-w-3xl">
@@ -95,7 +115,7 @@ const dmMonoWeights = [
 
       <p
         class="text-dark-green-900 uppercase whitespace-pre-line"
-        style="font-family: var(--font-stat); font-weight: 400; font-size: clamp(40px, 6vw, 80px); line-height: 0.95;"
+        style="font-family: var(--font-stat); font-weight: 400; font-size: min(80px, 7.3cqw); line-height: 0.95;"
       >
         {alphabet}
       </p>
@@ -115,16 +135,16 @@ const dmMonoWeights = [
         </p>
       </header>
 
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
         {
           dmMonoWeights.map((w) => (
-            <div>
+            <div class="@container">
               <p class="text-micro text-dark-green-700 mb-4">
                 DM Mono — {w.name}
               </p>
               <p
                 class="text-dark-green-900 whitespace-pre-line"
-                style={`font-family: var(--font-mono); font-weight: ${w.weight}; font-size: 28px; line-height: 34px;`}
+                style={`font-family: var(--font-mono); font-weight: ${w.weight}; font-size: min(28px, 8.1cqw); line-height: 1.2;`}
               >
                 {alphabet}
               </p>
@@ -133,6 +153,32 @@ const dmMonoWeights = [
         }
       </div>
 
+    </section>
+
+    <!-- IN THE APP -->
+    <section class="render-when-near">
+      <header class="mb-8 border-t border-green-500/30 pt-12">
+        <h2 class="text-h2 text-dark-green-900 mb-3">In the App</h2>
+        <p class="text-body text-dark-green-700 max-w-3xl">
+          The phone and web apps use the same three fonts at a quieter volume.
+          The heavy uppercase headings stay in marketing, because in the app the
+          golfer's own numbers should stand out first.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+        {
+          appType.map((t) => (
+            <article>
+              <div class="bg-dark-green-500 mb-6 flex h-40 items-center rounded-lg px-6">
+                <p class="text-white" style={t.style}>{t.sample}</p>
+              </div>
+              <h3 class="text-eyebrow text-dark-green-900 mb-3">{t.title}</h3>
+              <p class="text-body text-dark-green-700">{t.body}</p>
+            </article>
+          ))
+        }
+      </div>
     </section>
   </div>
 </BrandLayout>
